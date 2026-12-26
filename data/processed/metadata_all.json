@@ -1,0 +1,307 @@
+{
+  "BFS": {
+    "dataset_name": "BFS",
+    "file": "dataset_BFS.csv",
+    "sha256": "f2d97d04a697e3f02115ce581df8538922cbc3ca48f35e4147c9923398fa6da1",
+    "num_features": 5,
+    "feature_names": [
+      "Close",
+      "Open",
+      "High",
+      "Low",
+      "Vol."
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "EFS1": {
+    "dataset_name": "EFS1",
+    "file": "dataset_EFS1.csv",
+    "sha256": "f63109f3453e6cab6466984254a51f389bc816c8219e773ac980dfad0b65978d",
+    "num_features": 10,
+    "feature_names": [
+      "Close",
+      "Open",
+      "High",
+      "Low",
+      "Vol.",
+      "Tenkansen",
+      "Kijun-sen",
+      "Chikou Span",
+      "Senkou Span A",
+      "Senkou Span B"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "EFS2": {
+    "dataset_name": "EFS2",
+    "file": "dataset_EFS2.csv",
+    "sha256": "f7bdef18098d892d94e97c19e2f60ef8b0760c65c1c0ac4ffe9e35133c4dbaf5",
+    "num_features": 28,
+    "feature_names": [
+      "Close",
+      "Open",
+      "High",
+      "Low",
+      "Vol.",
+      "Change",
+      "MA-Change (3)",
+      "NSR",
+      "NSG",
+      "MA-NSR (3)",
+      "MA-NSG (3)",
+      "Tenkansen",
+      "Kijun-sen",
+      "Chikou Span",
+      "Senkou Span A",
+      "Senkou Span B",
+      "CC0",
+      "CC-26",
+      "CC+26",
+      "CC3",
+      "Lookback (Candle Color,-4)",
+      "Lookback (Candle Color,-3)",
+      "Lookback (Candle Color,-2)",
+      "Lookback (Candle Color,0)",
+      "MA7(Lookback (Candle Color,0))",
+      "MA5(Lookback (Candle Color,0))",
+      "MA3(Lookback (Candle Color,0))",
+      "MA14(Lookback (Candle Color,0))"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "FSS1": {
+    "dataset_name": "FSS1",
+    "file": "dataset_FSS1.csv",
+    "sha256": "b43866e626287605328e8236f28daf4d134ffc17a22172c5380a94e37472646c",
+    "num_features": 16,
+    "feature_names": [
+      "Close",
+      "Open",
+      "High",
+      "Low",
+      "Change",
+      "Tenkansen",
+      "Kijun-sen",
+      "Chikou Span",
+      "Senkou Span A",
+      "Senkou Span B",
+      "CC-26",
+      "CC+26",
+      "CC3",
+      "Lookback (Candle Color,0)",
+      "MA7(Lookback (Candle Color,0))",
+      "MA14(Lookback (Candle Color,0))"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "FSS2": {
+    "dataset_name": "FSS2",
+    "file": "dataset_FSS2.csv",
+    "sha256": "8e5fa2c6e7e12ebef5752923565567edf91f046b346fff50691769b2902c4772",
+    "num_features": 2,
+    "feature_names": [
+      "CC+26",
+      "CC3"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "FSS3": {
+    "dataset_name": "FSS3",
+    "file": "dataset_FSS3.csv",
+    "sha256": "9bafe2c8a76d86d5c5793dcbe2982fdae173ca7bc4de1ac81bacd0c8dcbeb342",
+    "num_features": 16,
+    "feature_names": [
+      "Close",
+      "Open",
+      "High",
+      "Low",
+      "Vol.",
+      "Tenkansen",
+      "Kijun-sen",
+      "Chikou Span",
+      "Senkou Span A",
+      "Senkou Span B",
+      "CC-26",
+      "CC+26",
+      "CC3",
+      "Lookback (Candle Color,0)",
+      "MA7(Lookback (Candle Color,0))",
+      "MA14(Lookback (Candle Color,0))"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "FSS4": {
+    "dataset_name": "FSS4",
+    "file": "dataset_FSS4.csv",
+    "sha256": "d43a332e5e4d604b419c0f232dbe7e61f8fb820acf6829d864deccc55fcd0c3c",
+    "num_features": 1,
+    "feature_names": [
+      "MA14(Lookback (Candle Color,0))"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  },
+  "FSS5": {
+    "dataset_name": "FSS5",
+    "file": "dataset_FSS5.csv",
+    "sha256": "692dd6cc09a45d5dd897f95834076ba96bc84abdee519439554bffabbe2b879e",
+    "num_features": 3,
+    "feature_names": [
+      "CC+26",
+      "CC3",
+      "MA14(Lookback (Candle Color,0))"
+    ],
+    "target_definition": "y_t = I(Close_{t+1} < Open_{t+1}); 1=Red, 0=Green",
+    "row_count": 4177,
+    "class_balance": {
+      "red_1_count": 1924,
+      "green_0_count": 2253,
+      "red_1_ratio": 0.460618,
+      "green_0_ratio": 0.539382
+    },
+    "date_range": {
+      "start": "2012-04-13",
+      "end": "2023-09-19",
+      "note": "Daily sequential index anchored at 2012-01-01 after reversing descending raw CSV (4,281 raw rows -> 4,177 causal rows after 103-day Ichimoku warm-up and 1-day target shift)."
+    },
+    "causality_notes": {
+      "Chikou Span": "Strictly causal lagged Close_{t-26} (never future Close_{t+26}).",
+      "CC+26": "Forward-projected cloud computed at time t from Senkou Span A_proj(t) vs B_proj(t) using OHLC <= t (not future prices).",
+      "CC0": "Current cloud at time t from Senkou Span A/B computed at t-26.",
+      "CC-26": "Past cloud at t-26 from Senkou Span A/B computed at t-52.",
+      "CC3": "Long-term cloud consensus combining causal CC-26, CC0, and CC+26."
+    }
+  }
+}
