@@ -1,13 +1,24 @@
-# Bitcoin Candlestick Color Benchmark (Leakage-Free, Cost-Sensitive)
+# A Data-Driven Approach for Candlestick Color Prediction
 
-Reproducible, strictly causal benchmarking pipeline across all eight frozen feature subsets (`BFS`, `EFS1`, `EFS2`, `FSS1`–`FSS5`) derived from **Bitcoin-Color 4200 (Version 1)** ([Mendeley Data DOI: 10.17632/ghhxnkk8bt.1](https://data.mendeley.com/datasets/ghhxnkk8bt/1)).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![PyTorch 2.x](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg)](https://pytorch.org/)
+[![Dataset DOI](https://img.shields.io/badge/Mendeley%20Data-10.17632%2Fghhxnkk8bt.1-0A66C2.svg)](https://data.mendeley.com/datasets/ghhxnkk8bt/1)
 
-## Key Methodological Guarantees
-- **Strictly Causal Feature & Target Pipeline:** Raw OHLCV data (4,177 clean daily observations from April 13, 2012 to July 4, 2023; 46.06% Red / 53.94% Green) is sorted chronologically (oldest to newest). All 28 features are computed strictly from data $\le t$, and the binary target is $y_t = \mathbb{I}(\text{Close}_{t+1} < \text{Open}_{t+1})$ (`1 = Red`, `0 = Green`). Verified via automated future-perturbation invariance test (`code/test_causality.py`, $\max |\Delta x| = 0.0$).
-- **Zero Data Leakage:** Strictly chronological 70/15/15 hold-out ($n_{\text{test}} = 628$) and 5-fold expanding-window walk-forward validation ($n_{\text{eval}} = 2,298$ out-of-sample days) with `StandardScaler` fit exclusively inside each training fold (`code/splits.py`).
-- **No SVMSMOTE / No PCA in Main Pipeline:** Replaced with fold-internal cost-sensitive learning (`class_weight='balanced'` / `scale_pos_weight` for ML; Unweighted BCE, Weighted BCE, and Focal Loss $\gamma \in \{1.5, 2.0\}$ ablation for PyTorch DL).
-- **Full Coverage:** 6 classical ML models (`SVM`, `RandomForest`, `LGBMClassifier`, `XGBClassifier`, `NearestCentroid`, `QDA`) and 5 PyTorch DL architectures (`LSTM`, `CNN`, `Hybrid_LSTM_CNN`, `Transformer`, `TCN`, sequence length $L=30$) evaluated across all 8 datasets (88 total configurations).
-- **Statistical Rigor:** Accuracy, Balanced Accuracy, ROC-AUC, PR-AUC, MCC, F1 (`mean ± std`), 95% Wilson CIs, moving-block bootstrap CIs, Holm–Bonferroni corrected Binomial and pairwise McNemar tests, plus shuffled-label and reverse-time sanity checks.
+Official reproducible benchmark repository for:
+
+> **A Data-Driven Approach for Candlestick Color Prediction: A Leakage-Free Benchmark of Ichimoku Features and Cost-Sensitive Learning**  
+> Mahdi Mohamadiha, Mehdi Bahaghighat*  
+> *Department of Computer Engineering, Imam Khomeini International University, Qazvin, Iran*
+
+This repository provides a strictly causal, leakage-free benchmarking pipeline evaluating **6 classical machine learning classifiers** and **5 PyTorch deep sequence architectures** across **8 frozen feature subsets** (`BFS`, `EFS1`, `EFS2`, `FSS1`–`FSS5`) derived from **Bitcoin-Color 4200 (Version 1)**.
+
+## Key Methodological Features
+- **Strictly Causal Feature & Target Pipeline:** Raw daily Bitcoin OHLCV data (`4,177` clean observations spanning April 13, 2012 – July 4, 2023; `46.06%` Red, `53.94%` Green) is ordered chronologically. All 28 features (spot OHLCV, candlestick streaks, Ichimoku Cloud lines, scale-invariant cloud polarity states, and trailing color averages) use strictly past/current information ($\le t$) to predict next-day polarity $y_t = \mathbb{I}(\text{Close}_{t+1} < \text{Open}_{t+1})$. Causality is verified automatically via future-perturbation invariance (`code/test_causality.py`, $\max |\Delta x| = 0.0$).
+- **Chronological Walk-Forward Evaluation:** Expanding-window 5-fold walk-forward validation ($n_{\text{eval}} = 2,298$ out-of-sample days) and chronological 70/15/15 hold-out ($n_{\text{test}} = 628$) with fold-internal standardization (`StandardScaler` fit strictly on training folds).
+- **Cost-Sensitive Learning in Original Feature Space:** Preserves chronological structure and feature interpretability via fold-internal inverse class-frequency weighting (`class_weight='balanced'` / `scale_pos_weight` for ML; controlled ablation of Unweighted BCE, Weighted BCE, and Focal Loss $\gamma \in \{1.5, 2.0\}$ for PyTorch DL).
+- **Comprehensive 88-Configuration Benchmark:** Evaluates 6 classical ML models (`SVM`, `RandomForest`, `LGBMClassifier`, `XGBClassifier`, `NearestCentroid`, `QDA`) and 5 PyTorch sequence models (`LSTM`, `1D-CNN`, `Hybrid LSTM–CNN`, `Transformer`, `TCN`, window $L=30$) across all 8 frozen datasets.
+- **Statistical Rigor & Sanity Checks:** Reports Accuracy, Balanced Accuracy, ROC-AUC, PR-AUC, MCC, and F1 (`mean ± std`), 95% Wilson and moving-block bootstrap CIs, Holm–Bonferroni adjusted Binomial and pairwise McNemar tests, and shuffled-label leakage sanity checks.
 
 ## Repository Structure
 ```text
@@ -15,47 +26,51 @@ btc-candlestick-color-benchmark/
 ├── code/
 │   ├── utils.py            # Deterministic seeding, env.json provenance, metrics, Wilson & block-bootstrap CIs
 │   ├── build_datasets.py   # Strictly causal reconstruction of all 8 datasets + metadata JSONs
-│   ├── test_causality.py   # Future-perturbation invariance unit test (zero look-ahead proof)
+│   ├── test_causality.py   # Future-perturbation invariance unit test (zero look-ahead verification)
 │   ├── splits.py           # Chronological hold-out, 5-fold walk-forward, fold-internal scaling
-│   ├── run_ml.py           # 6 ML models, naive baselines, and ML leakage sanity checks
+│   ├── run_ml.py           # 6 ML models (4-CPU parallel), naive baselines, and ML sanity checks
 │   ├── models_dl.py        # 5 PyTorch DL architectures + Weighted BCE & Focal Loss
-│   ├── run_dl.py           # PyTorch walk-forward training, loss ablation, and DL sanity check
-│   └── run_stats.py        # Statistical tests, Tables A-D, and single .txt result bundle
+│   ├── run_dl.py           # PyTorch walk-forward training (2x T4 GPU parallel), loss ablation, DL sanity check
+│   └── run_stats.py        # Statistical tests, formatted Tables A–D, and summary bundle
 ├── scripts/
-│   └── generate_paper_figures.py  # Reproduces publication vector PDF figures from processed data & bundle
+│   └── generate_paper_figures.py  # Reproduces publication vector PDF figures (Figures 2–8)
 ├── data/
 │   ├── raw/                # Unmodified Mendeley V1 raw CSV + metadata PDF
 │   └── processed/          # Frozen causal datasets (dataset_BFS.csv .. dataset_FSS5.csv) + metadata JSONs
-├── results/                # Generated CSV tables, fold logs, and statistical test outputs
-├── figures/                # Generated plots
-├── logs/                   # Execution logs
-├── env.json                # Environment & dataset SHA-256 provenance
-└── requirements.txt        # Pinned dependencies
+├── results/                # Verified fold-level CSV logs, summary tables, and statistical test outputs
+├── figures/                # Final publication figures (fig1_pipeline.png + fig2..fig8 vector PDFs)
+├── env.json                # Hardware, library versions, and dataset SHA-256 provenance
+├── requirements.txt        # Pinned Python dependencies
+├── CITATION.cff            # Citation metadata
+└── LICENSE                 # MIT License
 ```
 
-## Execution Pipeline (CLI)
+## Execution Pipeline
 
 ```bash
-# 1. Reconstruct all 8 strictly causal datasets (pre-built in data/processed/)
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Reconstruct all 8 strictly causal datasets (pre-built in data/processed/)
 python3 code/build_datasets.py
 
-# 2. Run mandatory causality & zero-leakage unit test
+# 3. Verify zero look-ahead bias (max |Δx| = 0.0)
 python3 code/test_causality.py
 
-# 3. Run all 6 ML models across all 8 datasets + naive baselines + leakage sanity checks
+# 4. Run 6 ML models across all 8 datasets + baselines + sanity checks
 python3 code/run_ml.py
 
-# 4. Run all 5 PyTorch DL models across all 8 datasets + Loss Ablation (2x T4 GPU recommended)
+# 5. Run 5 PyTorch DL models across all 8 datasets + Loss Ablation (2x T4 GPU recommended)
 python3 code/run_dl.py --seq-len 30 --max-epochs 200 --batch-size 64
 
-# 5. Run statistical tests, generate Tables A-D, and export single text bundle
+# 6. Compute statistical tests, CIs, and formatted tables
 python3 code/run_stats.py
 
-# 6. Reproduce all vector PDF paper figures in figures/
+# 7. Reproduce publication vector figures in figures/
 python3 scripts/generate_paper_figures.py
 ```
 
-## Verified Benchmark Results (5-Fold Walk-Forward, $n_{\text{eval}} = 2,298$)
+## Summary of Verified Results (5-Fold Walk-Forward, $n_{\text{eval}} = 2,298$)
 
 Executed on dual NVIDIA Tesla T4 GPUs (CUDA 13.0, PyTorch 2.11.0, scikit-learn 1.6.1, XGBoost 3.4.1, LightGBM 4.6.0, commit `cf231059`).
 
@@ -76,8 +91,25 @@ Executed on dual NVIDIA Tesla T4 GPUs (CUDA 13.0, PyTorch 2.11.0, scikit-learn 1
 | **ML: RandomForest (EFS2)** | 0.5061 ± 0.0517 | 0.5220 ± 0.0339 | 0.5222 ± 0.0457 | [0.4857, 0.5265] | 1.0000 |
 | **ML: SVM (FSS3)** | 0.5165 ± 0.0503 | 0.5203 ± 0.0366 | 0.5281 ± 0.0414 | [0.4961, 0.5369] | 1.0000 |
 
-- **Loss Ablation (Transformer on FSS1, EFS2, FSS3):** Fold-internal **Weighted BCE** consistently achieves the highest Balanced Accuracy (`0.5039`, `0.5079`, `0.5013`) and stable minority-class F1 (`0.6219`–`0.6514`), whereas Focal Loss ($\gamma \in \{1.5, 2.0\}$) causes severe F1 collapse (`0.1485`–`0.2555`).
-- **Multiple-Testing & Leakage Checks:** After Holm–Bonferroni correction, no model significantly outperforms the 50% or majority-class baselines (all pairwise McNemar $p_{\text{Holm}} = 1.0000$). Shuffled-label sanity checks collapse QDA (FSS1) to `0.5087` and Hybrid LSTM–CNN (FSS2) to `0.4932` balanced accuracy, confirming zero target leakage.
+- **Loss Ablation (Transformer on FSS1, EFS2, FSS3):** Fold-internal **Weighted BCE** consistently achieves the highest Balanced Accuracy (`0.5039`, `0.5079`, `0.5013`) and stable minority-class F1 (`0.6219`–`0.6514`), whereas Focal Loss ($\gamma \in \{1.5, 2.0\}$) reduces minority-class F1 (`0.1485`–`0.2555`) with higher cross-fold variance.
+- **Multiple-Testing & Leakage Sanity Checks:** After Holm–Bonferroni adjustment, observed gains over the 50% and majority-class baselines do not reach statistical significance (all pairwise McNemar $p_{\text{Holm}} = 1.0000$). Shuffled-label checks bring QDA (`FSS1`) to `0.5087` and Hybrid LSTM–CNN (`FSS2`) to `0.4932` balanced accuracy.
 
-## Dataset Citation
-Bahaghighat, M., & Qorbani, M. (2025). *Bitcoin-Color 4200: Candlestick color prediction dataset using Ichimoku signals and additional features (Version 1)* [Data set]. Mendeley Data. https://doi.org/10.17632/ghhxnkk8bt.1
+## Citation
+
+### Dataset
+```bibtex
+@misc{bahaghighat2025bitcoin,
+  author       = {Bahaghighat, Mehdi and Qorbani, Mehdi},
+  title        = {{Bitcoin-Color 4200}: Candlestick color prediction dataset using {Ichimoku} signals and additional features (Version 1)},
+  howpublished = {Mendeley Data},
+  year         = {2025},
+  doi          = {10.17632/ghhxnkk8bt.1},
+  url          = {https://data.mendeley.com/datasets/ghhxnkk8bt/1}
+}
+```
+
+### Code & Benchmark
+See [`CITATION.cff`](CITATION.cff) or use GitHub's **"Cite this repository"** button.
+
+## License
+This project is released under the [MIT License](LICENSE).
