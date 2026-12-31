@@ -1,0 +1,76 @@
+slice_type,slice_name,n_days,green_pct,strategy,accuracy,balanced_accuracy,mcc,sharpe_5bps,cum_pnl_5bps
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,FinBase:Buy_and_Hold,0.5044,0.5,0.0,0.807,218.39
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,FinBase:TSMOM_30d,0.5125,0.5122,0.0245,1.151,695.56
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,FinBase:TSMOM_365d,0.5243,0.5234,0.0478,0.804,216.65
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,FinBase:ShortTerm_Reversal_1d,0.5523,0.5523,0.1047,0.511,55.4
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,FinBase:ShortTerm_Reversal_5d,0.5398,0.5401,0.0803,-0.037,-63.59
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,ML:QDA(FSS1),0.5147,0.5166,0.0366,-0.255,-78.21
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,ML:RandomForest(EFS2),0.4956,0.4965,-0.0071,-0.713,-93.27
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,ML:SVM(FSS3),0.4985,0.5,0.0001,-0.405,-85.13
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,ML:XGBClassifier(FSS5),0.5177,0.5186,0.0382,0.385,12.61
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,ML:XGBClassifier(BFS),0.5096,0.5107,0.0221,-0.55,-90.17
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,DL:LSTM(FSS2),0.5206,0.5214,0.0436,0.669,133.05
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,DL:Hybrid_LSTM_CNN(FSS2),0.5081,0.5093,0.0192,0.331,-1.81
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,DL:TCN(FSS1),0.4853,0.4865,-0.0281,-1.239,-98.24
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,DL:TCN(FSS2),0.5162,0.5161,0.0322,0.611,100.63
+Sub-Period,Post-2020 Institutional (2020-2023),1358,50.44,DL:Transformer(EFS2),0.4941,0.4985,-0.0199,-0.803,-94.66
+Sub-Period,Pre-2020 (2017-2019),940,51.81,FinBase:Buy_and_Hold,0.5181,0.5,0.0,1.017,266.84
+Sub-Period,Pre-2020 (2017-2019),940,51.81,FinBase:TSMOM_30d,0.516,0.5151,0.0301,0.65,64.64
+Sub-Period,Pre-2020 (2017-2019),940,51.81,FinBase:TSMOM_365d,0.4947,0.4843,-0.0381,0.693,81.87
+Sub-Period,Pre-2020 (2017-2019),940,51.81,FinBase:ShortTerm_Reversal_1d,0.5266,0.5272,0.0545,-0.581,-88.55
+Sub-Period,Pre-2020 (2017-2019),940,51.81,FinBase:ShortTerm_Reversal_5d,0.5128,0.5138,0.0277,-1.156,-96.74
+Sub-Period,Pre-2020 (2017-2019),940,51.81,ML:QDA(FSS1),0.5383,0.5395,0.0792,0.946,211.35
+Sub-Period,Pre-2020 (2017-2019),940,51.81,ML:RandomForest(EFS2),0.5213,0.5309,0.0728,0.172,-41.93
+Sub-Period,Pre-2020 (2017-2019),940,51.81,ML:SVM(FSS3),0.5426,0.5379,0.0784,1.008,255.09
+Sub-Period,Pre-2020 (2017-2019),940,51.81,ML:XGBClassifier(FSS5),0.5298,0.5311,0.0623,0.767,112.06
+Sub-Period,Pre-2020 (2017-2019),940,51.81,ML:XGBClassifier(BFS),0.5213,0.5132,0.0295,1.362,671.42
+Sub-Period,Pre-2020 (2017-2019),940,51.81,DL:LSTM(FSS2),0.5298,0.5324,0.0654,1.179,414.22
+Sub-Period,Pre-2020 (2017-2019),940,51.81,DL:Hybrid_LSTM_CNN(FSS2),0.5277,0.5313,0.0638,1.167,401.14
+Sub-Period,Pre-2020 (2017-2019),940,51.81,DL:TCN(FSS1),0.5245,0.5364,0.0969,0.259,-30.26
+Sub-Period,Pre-2020 (2017-2019),940,51.81,DL:TCN(FSS2),0.5266,0.5267,0.0534,1.037,282.56
+Sub-Period,Pre-2020 (2017-2019),940,51.81,DL:Transformer(EFS2),0.5085,0.516,0.0352,0.057,-54.8
+Market-Regime,Bear (<-15% 60d),588,50.17,FinBase:Buy_and_Hold,0.5017,0.5,0.0,0.551,21.67
+Market-Regime,Bear (<-15% 60d),588,50.17,FinBase:TSMOM_30d,0.4694,0.4704,-0.075,-0.744,-77.36
+Market-Regime,Bear (<-15% 60d),588,50.17,FinBase:TSMOM_365d,0.5187,0.5183,0.0376,0.711,49.63
+Market-Regime,Bear (<-15% 60d),588,50.17,FinBase:ShortTerm_Reversal_1d,0.5731,0.5729,0.1468,1.615,376.91
+Market-Regime,Bear (<-15% 60d),588,50.17,FinBase:ShortTerm_Reversal_5d,0.5782,0.578,0.1575,0.867,82.2
+Market-Regime,Bear (<-15% 60d),588,50.17,ML:QDA(FSS1),0.5442,0.5449,0.0989,0.959,105.06
+Market-Regime,Bear (<-15% 60d),588,50.17,ML:RandomForest(EFS2),0.5306,0.5309,0.0628,0.232,-19.54
+Market-Regime,Bear (<-15% 60d),588,50.17,ML:SVM(FSS3),0.5221,0.522,0.0441,0.454,7.16
+Market-Regime,Bear (<-15% 60d),588,50.17,ML:XGBClassifier(FSS5),0.5136,0.5144,0.0332,-0.16,-51.77
+Market-Regime,Bear (<-15% 60d),588,50.17,ML:XGBClassifier(BFS),0.5119,0.5113,0.0241,0.427,3.59
+Market-Regime,Bear (<-15% 60d),588,50.17,DL:LSTM(FSS2),0.5153,0.5169,0.0932,-0.295,-59.58
+Market-Regime,Bear (<-15% 60d),588,50.17,DL:Hybrid_LSTM_CNN(FSS2),0.5187,0.5203,0.0985,-0.335,-61.63
+Market-Regime,Bear (<-15% 60d),588,50.17,DL:TCN(FSS1),0.5051,0.5054,0.0109,-0.616,-73.23
+Market-Regime,Bear (<-15% 60d),588,50.17,DL:TCN(FSS2),0.5238,0.5253,0.095,-0.265,-57.97
+Market-Regime,Bear (<-15% 60d),588,50.17,DL:Transformer(EFS2),0.5,0.5013,0.0042,-0.292,-59.38
+Market-Regime,Bull (>+15% 60d),904,53.65,FinBase:Buy_and_Hold,0.5365,0.5,0.0,2.158,3154.12
+Market-Regime,Bull (>+15% 60d),904,53.65,FinBase:TSMOM_30d,0.5409,0.5174,0.0456,2.017,2368.71
+Market-Regime,Bull (>+15% 60d),904,53.65,FinBase:TSMOM_365d,0.5321,0.512,0.0286,1.003,230.86
+Market-Regime,Bull (>+15% 60d),904,53.65,FinBase:ShortTerm_Reversal_1d,0.5299,0.5342,0.0688,-0.863,-92.08
+Market-Regime,Bull (>+15% 60d),904,53.65,FinBase:ShortTerm_Reversal_5d,0.4878,0.4973,-0.0055,-1.236,-96.23
+Market-Regime,Bull (>+15% 60d),904,53.65,ML:QDA(FSS1),0.5133,0.5246,0.0516,0.308,-16.65
+Market-Regime,Bull (>+15% 60d),904,53.65,ML:RandomForest(EFS2),0.4978,0.5149,0.0336,-1.069,-94.71
+Market-Regime,Bull (>+15% 60d),904,53.65,ML:SVM(FSS3),0.5111,0.5133,0.0266,0.561,37.46
+Market-Regime,Bull (>+15% 60d),904,53.65,ML:XGBClassifier(FSS5),0.5277,0.5216,0.0438,0.977,216.73
+Market-Regime,Bull (>+15% 60d),904,53.65,ML:XGBClassifier(BFS),0.5155,0.5207,0.0417,0.275,-22.23
+Market-Regime,Bull (>+15% 60d),904,53.65,DL:LSTM(FSS2),0.5376,0.5129,0.035,1.505,797.82
+Market-Regime,Bull (>+15% 60d),904,53.65,DL:Hybrid_LSTM_CNN(FSS2),0.5243,0.5075,0.0169,1.371,590.37
+Market-Regime,Bull (>+15% 60d),904,53.65,DL:TCN(FSS1),0.4856,0.5023,0.0051,-1.122,-95.25
+Market-Regime,Bull (>+15% 60d),904,53.65,DL:TCN(FSS2),0.5321,0.5012,0.0046,1.592,967.73
+Market-Regime,Bull (>+15% 60d),904,53.65,DL:Transformer(EFS2),0.4845,0.5129,0.0409,-1.148,-95.48
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,FinBase:Buy_and_Hold,0.4864,0.5,0.0,-0.508,-70.52
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,FinBase:TSMOM_30d,0.5161,0.5147,0.0295,0.883,125.01
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,FinBase:TSMOM_365d,0.4851,0.4882,-0.0243,0.437,15.1
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,FinBase:ShortTerm_Reversal_1d,0.5323,0.5322,0.0644,-0.201,-52.16
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,FinBase:ShortTerm_Reversal_5d,0.5385,0.5387,0.0773,-0.896,-83.35
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,ML:QDA(FSS1),0.5223,0.5205,0.0413,-0.333,-60.87
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,ML:RandomForest(EFS2),0.4975,0.4931,-0.0146,0.251,-9.25
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,ML:SVM(FSS3),0.5186,0.5153,0.0315,-0.405,-64.67
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,ML:XGBClassifier(FSS5),0.5236,0.5198,0.0412,0.611,52.22
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,ML:XGBClassifier(BFS),0.5149,0.515,0.0301,0.293,-6.39
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,DL:LSTM(FSS2),0.5161,0.5086,0.0206,1.127,220.57
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,DL:Hybrid_LSTM_CNN(FSS2),0.505,0.4978,-0.0052,0.727,80.66
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,DL:TCN(FSS1),0.5161,0.5081,0.02,0.292,-3.85
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,DL:TCN(FSS2),0.505,0.501,0.002,0.66,65.66
+Market-Regime,"Consolidation ([-15%,+15%])",806,48.64,DL:Transformer(EFS2),0.5174,0.5077,0.0218,0.505,30.67

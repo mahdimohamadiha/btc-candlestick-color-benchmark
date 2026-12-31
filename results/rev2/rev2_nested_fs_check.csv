@@ -1,0 +1,5 @@
+model,protocol,avg_selected_features,per_fold_counts,accuracy_mean,accuracy_std,bal_acc_mean,bal_acc_std,roc_auc_mean
+QDA,Nested_FoldInternal_Corr0.04,11.8,"[11, 15, 14, 5, 14]",0.4995,0.0397,0.5105,0.0208,0.5221
+RandomForest,Nested_FoldInternal_Corr0.04,11.8,"[11, 15, 14, 5, 14]",0.4952,0.0299,0.5096,0.0135,0.5091
+XGBClassifier,Nested_FoldInternal_Corr0.04,11.8,"[11, 15, 14, 5, 14]",0.5065,0.0243,0.5206,0.0129,0.5188
+SVM,Nested_FoldInternal_Corr0.04,11.8,"[11, 15, 14, 5, 14]",0.5152,0.048,0.5173,0.0351,0.5171

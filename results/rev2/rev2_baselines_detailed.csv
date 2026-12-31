@@ -1,0 +1,5 @@
+baseline,n_eval,accuracy_mean,accuracy_std,accuracy_pooled,bal_acc_mean,bal_acc_std,mcc_mean,mcc_std,notes
+Coin_Flip_Analytical,2298,0.5,0.0104,0.5,0.5,0.0104,0.0,0.0209,"Exact Binomial(n=2298, p=0.5); 95% interval [0.4796, 0.5204]"
+Coin_Flip_MonteCarlo_1000x,2298,0.5001,0.0108,0.5001,0.5001,0.0108,0.0002,0.0215,1000 independent i.i.d. Bernoulli(0.5) draws over n=2298 test days
+Majority_Class_FoldSpecific,2298,0.5101,0.0371,0.51,0.5,0.0,0.0,0.0,Predicts training-fold majority (Green in all 5 folds); test-fold Green% averages 51.01% vs 53.94% full-sample
+Persistence_Lag1,2298,0.4582,0.0243,0.4582,0.4555,0.0272,-0.0889,0.0544,Predicts y_hat_t = color(t); below-chance score reflects mild 1-day open-to-close mean reversion
